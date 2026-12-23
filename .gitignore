@@ -34,5 +34,5 @@ release/game.reu
 release/launcher.prg
 
 # Downloaded by tools/fetch-repr-comdr.sh when the website is deployed
-public/repr-cmdr/
+public/repr-comdr/
 .vercel/

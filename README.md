@@ -216,7 +216,7 @@ without `SO_REUSEADDR` — see the comment on the `debug` target. See
 ## Website
 
 `public/` is the website https://hondani.com, deployed by Vercel on every push
-to `master`. The game at `/repr-cmdr` is not stored here: the build
+to `master`. The game at `/repr-comdr` is not stored here: the build
 (`npm run build`) downloads it with `tools/fetch-repr-comdr.sh` from the branch
 `web-dist` of [slesinger/repr-comdr](https://github.com/slesinger/repr-comdr).
 To publish a new version of the game, redeploy the website in Vercel.
