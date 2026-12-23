@@ -32,3 +32,7 @@ build/intro-audio.asm
 assets/DOOM1.WAD
 release/game.reu
 release/launcher.prg
+
+# Downloaded by tools/fetch-repr-comdr.sh when the website is deployed
+public/repr-cmdr/
+.vercel/

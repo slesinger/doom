@@ -212,3 +212,11 @@ the run non-zero, so the artifact is the evidence, not the status code. Its
 sibling `make debug` randomises the binary-monitor port because VICE binds it
 without `SO_REUSEADDR` — see the comment on the `debug` target. See
 `pipeline.md` §13 for the invariants behind all of this.
+
+## Website
+
+`public/` is the website https://hondani.com, deployed by Vercel on every push
+to `master`. The game at `/repr-cmdr` is not stored here: the build
+(`npm run build`) downloads it with `tools/fetch-repr-comdr.sh` from the branch
+`web-dist` of [slesinger/repr-comdr](https://github.com/slesinger/repr-comdr).
+To publish a new version of the game, redeploy the website in Vercel.
