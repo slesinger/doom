@@ -5,5 +5,6 @@
   "scripts": {
     "build": "sh tools/fetch-repr-comdr.sh && mkdir -p .vercel/output/static && cp -r public/* .vercel/output/static/"
   },
+  "type": "module",
   "private": true
 }
