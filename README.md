@@ -219,4 +219,6 @@ without `SO_REUSEADDR` — see the comment on the `debug` target. See
 to `master`. The game at `/repr-comdr` is not stored here: the build
 (`npm run build`) downloads it with `tools/fetch-repr-comdr.sh` from the branch
 `web-dist` of [slesinger/repr-comdr](https://github.com/slesinger/repr-comdr).
-To publish a new version of the game, redeploy the website in Vercel.
+To publish a new version of the game, redeploy the website in Vercel, or push a
+change of `tools/repr-comdr.version`: a note of the version last published this
+way. The build always takes the newest one from `web-dist`.
