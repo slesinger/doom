@@ -220,9 +220,10 @@ to `master`. The game at `/repr-comdr` is not stored here: the build
 (`npm run build`) downloads it with `tools/fetch-repr-comdr.sh` from the branch
 `web-dist` of [slesinger/repr-comdr](https://github.com/slesinger/repr-comdr).
 That repository is private, so Vercel needs the environment variable
-`REPR_COMDR_TOKEN` (Production and Preview): a GitHub fine-grained token for
-`repr-comdr` only, with *Contents: Read-only*. Without it, or once it expires,
-the deployment fails and the previous version of the website stays online.
+`REPR_COMDR_TOKEN` (Production): a GitHub fine-grained token for `repr-comdr`
+only, with *Contents: Read-only*. Without it, or once it expires, the deployment
+fails and the previous version of the website stays online. Previews of pull
+requests fail too, unless the variable is also set for Preview.
 To publish a new version of the game, redeploy the website in Vercel, or push a
 change of `tools/repr-comdr.version`: a note of the version last published this
 way. The build always takes the newest one from `web-dist`.
