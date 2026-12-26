@@ -6,13 +6,23 @@
 # Any error stops the deployment, so the previous version stays online.
 set -eu
 
-URL=${REPR_COMDR_URL:-https://codeload.github.com/slesinger/repr-comdr/tar.gz/refs/heads/web-dist}
+URL=${REPR_COMDR_URL:-https://api.github.com/repos/slesinger/repr-comdr/tarball/web-dist}
 cd "$(dirname "$0")/.."
 DST=public/repr-comdr
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-curl -fsSL --retry 3 -o "$tmp/game.tar.gz" "$URL"
+# The repository of the game is private: REPR_COMDR_TOKEN is a GitHub token that
+# can only read its contents, kept in the environment variables of Vercel. curl
+# does not pass it on when GitHub redirects to another host.
+set --
+if [ -n "${REPR_COMDR_TOKEN:-}" ]; then
+  set -- -H "Authorization: Bearer $REPR_COMDR_TOKEN"
+fi
+curl -fsSL --retry 3 "$@" -o "$tmp/game.tar.gz" "$URL" || {
+  echo "repr-comdr: download failed; is REPR_COMDR_TOKEN set in Vercel and still valid?" >&2
+  exit 1
+}
 
 rm -rf "$DST"
 mkdir -p "$DST"
